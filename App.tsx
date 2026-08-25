@@ -1,45 +1,43 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import { StatusBar, StyleSheet, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { useTheme, DARK_COLORS } from './src/components/theme';
+import { AppNavigation } from './src/navigation';
+import { OnboardingScreen } from './src/screens/OnboardingScreen';
+import { useAppStore } from './src/store/useAppStore';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
-
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+function AppRoot() {
+  const C = useTheme();
+  const isDark = C.background === DARK_COLORS.background;
+  const hydrated = useAppStore((s) => s.hydrated);
+  const hasSeenOnboarding = useAppStore((s) => s.hasSeenOnboarding);
 
   return (
+    <>
+      <StatusBar
+        barStyle={isDark ? 'light-content' : 'dark-content'}
+        backgroundColor={C.background}
+        translucent={false}
+      />
+      {/* Gate first render on hydration so we never flash the wrong screen. */}
+      {!hydrated ? (
+        <View style={[styles.splash, { backgroundColor: C.background }]} />
+      ) : hasSeenOnboarding ? (
+        <AppNavigation />
+      ) : (
+        <OnboardingScreen />
+      )}
+    </>
+  );
+}
+
+export default function App() {
+  return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <AppRoot />
     </SafeAreaProvider>
   );
 }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
+  splash: { flex: 1 },
 });
-
-export default App;

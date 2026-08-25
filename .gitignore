@@ -73,3 +73,46 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# ── Otomatik eklendi: derleme çıktısı ve bağımlılıklar ──
+node_modules/
+dist/
+out/
+release/
+build/
+Build/
+.next/
+.nuxt/
+.cache/
+DerivedData/
+.derivedData/
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Xcode / CocoaPods
+Pods/
+*.xcuserdatad/
+xcuserdata/
+*.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+
+# Android / Gradle
+.gradle/
+local.properties
+
+# Unity
+Library/
+Temp/
+Obj/
+Logs/
+UserSettings/
+MemoryCaptures/
+Recordings/
+
+# Araç çıktıları
+graphify-out/
+
+# Sistem
+.DS_Store
+*.log
